@@ -186,7 +186,7 @@ input.ppl:not([type=checkbox]){width:56px;min-height:38px;padding:6px;text-align
 </style>
 
 <div id="app">
-  <header class="hero band"><div class="wrap"><p class="dates">2027.1.25(월)~2027.1.28(목)</p><h1>일본여행♥</h1></div></header>
+  <header class="hero band"><div class="wrap"><p class="dates">2027.2.15(월)~2027.2.18(목)</p><h1>일본여행♥</h1></div></header>
 </div>
 <div class="toast" id="toast" role="status"><span></span><button type="button" hidden>되돌리기</button></div>
 
@@ -217,15 +217,15 @@ const PREP=[['visitjapan','비짓재팬'],['esim','이심'],['transit','교통�
 const CATS=[['must','필수 준비물'],['clothes','의류'],['tech','전자기기'],['cosme','화장품'],['wash','세안용품'],['etc','기타']];
 const SUG={
 must:['여권','e-티켓 (항공권) 캡처','숙소 예약 확인서 캡처','비짓재팬 QR 캡처','엔화 현금','트래블카드','해외 결제 되는 신용카드','여행자 보험 증서'],
-clothes:['겉옷 (1월이라 패딩·코트)','상의','하의','속옷','양말','잠옷','목도리·장갑','오래 걸어도 편한 신발'],
+clothes:['겉옷 (2월이라 패딩·코트)','상의','하의','속옷','양말','잠옷','목도리·장갑','오래 걸어도 편한 신발'],
 tech:['휴대폰 충전기','충전 케이블','돼지코 어댑터 (일본은 11자 콘센트)','이어폰','보조배터리 (기내 가방으로)'],
 cosme:['스킨·로션','선크림','쿠션·파운데이션','립','핸드크림','화장솜·면봉'],
 wash:['클렌징폼','클렌징 오일','칫솔·치약','샴푸·린스 (소분)','바디워시','렌즈·세척액 (해당 시)'],
 etc:['상비약 (두통·소화·밴드)','지퍼백','접이식 장바구니','물티슈','작은 우산','볼펜'],
 bag:['여권','휴대폰','지갑','보조배터리 (위탁 수하물 금지, 꼭 기내로)','비짓재팬 QR 캡처','이심 QR 캡처','액체류는 100ml 이하만','볼펜','목베개 (선택)']
 };
-const DAYS=[['1/25','월','출국'],['1/26','화',''],['1/27','수',''],['1/28','목','귀국']];
-const NIGHTS=[['1/25 (월)','1/26 (화)'],['1/26 (화)','1/27 (수)'],['1/27 (수)','1/28 (목)']];
+const DAYS=[['2/15','월','출국'],['2/16','화',''],['2/17','수',''],['2/18','목','귀국']];
+const NIGHTS=[['2/15 (월)','2/16 (화)'],['2/16 (화)','2/17 (수)'],['2/17 (수)','2/18 (목)']];
 const SHOPS=[['cos','화장품'],['snack','간식'],['goods','잡화']];
 const COLORS=['pink','yellow','mint','lav'];
 const KEYS=['flights','hotels','prep','schedule','shop','memo','budget'];
@@ -353,9 +353,9 @@ function toast(msg,undo,expire){
 /* ---------- 화면 ---------- */
 function dday(){
   const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate());
-  const d=Math.round((new Date(2027,0,25)-a)/864e5);
+  const d=Math.round((new Date(2027,1,15)-a)/864e5);
   if(d>0)return 'D-'+d;if(d===0)return 'D-DAY';
-  return a<=new Date(2027,0,28)?'여행 중!':'다녀왔어요';
+  return a<=new Date(2027,1,18)?'여행 중!':'다녀왔어요';
 }
 const prepDone=()=>PREP.filter(([k])=>k!=='luggage'&&S.prep[k].done).length;
 function lugCount(){const all=[...CATS.flatMap(([c])=>S.prep.luggage.carrier[c]),...S.prep.luggage.bag];return [all.filter(i=>i.c).length,all.length]}
@@ -377,7 +377,7 @@ function home(){
   };
   return `<header class="hero band"><div class="wrap">
   <span id="st" class="st"></span>
-  <p class="dates">2027.1.25(월)~2027.1.28(목)</p>
+  <p class="dates">2027.2.15(월)~2027.2.18(목)</p>
   <h1>일본여행♥</h1><span class="dday">${dday()}</span></div>
   <svg class="fuji" viewBox="0 0 220 140" aria-hidden="true"><circle cx="168" cy="40" r="28" fill="#fff" opacity=".7"/><path d="M0 140 78 52q12-12 24 0l118 88z" fill="#F3AAB7"/><path d="M78 52q12-12 24 0l14 14-9-3-8 8-8-8-8 9-8-8-11 4z" fill="#fff"/><path d="M0 140c40-14 70-10 110-2s80 6 110-4v6H0z" fill="#EE97A7"/></svg>
   </header>
